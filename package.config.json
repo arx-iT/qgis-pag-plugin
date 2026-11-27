@@ -1,0 +1,18 @@
+{
+  "_aide": "Réglages de package.bat. Détail : README.md, section Compilation.",
+
+  "nomDossierPlugin": "PagLuxembourg",
+  "dossierSortie": "dist",
+
+  "exclusions": {
+    "dossiers": [
+      ".git", ".vs", ".vscode", "__pycache__", ".settings", "admin",
+      "help/source"
+    ],
+    "fichiers": [
+      "*.pyc", ".gitignore", ".gitattributes", ".project", ".pydevproject", "pylintrc",
+      "package.bat", "package.ps1", "package.config.json",
+      "help/make.bat", "help/Makefile", "i18n/release.bat", "i18n/update.bat"
+    ]
+  }
+}
