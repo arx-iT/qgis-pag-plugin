@@ -12,8 +12,9 @@ Version 2.0.0, pour **QGIS 4.2 ou plus récent**.
 ## Compilation
 
 Le script `package.bat` construit le zip d'installation à partir des fichiers du
-dossier, avec la version indiquée dans `metadata.txt`. Depuis la racine du
-dossier, par double-clic ou en ligne de commande :
+dossier tels qu'ils sont sur le disque, modifications non committées comprises.
+Le numéro de version est celui de `metadata.txt`. Depuis la racine du dossier,
+par double-clic ou en ligne de commande :
 
 ```
 .\package.bat
@@ -28,8 +29,8 @@ dans QGIS : l'extraire, puis lancer `package.bat` dans le dossier extrait.
 
 ### Contraintes
 
-Le script ne fonctionne que sous Windows 10 ou 11 : il utilise PowerShell,
-`robocopy.exe` et `tar.exe`, fournis avec le système.
+Le script ne fonctionne que sous Windows 10 ou 11 : il utilise `robocopy.exe`
+et `tar.exe`, fournis avec le système.
 
 ### Nouvelle version
 
@@ -38,37 +39,28 @@ Le script ne fonctionne que sous Windows 10 ou 11 : il utilise PowerShell,
 3. Tester le zip dans un profil QGIS de test : le plugin doit se charger et
    afficher la bonne version.
 
-### Fichiers
+### Réglages
 
-| Fichier | Rôle |
+Les réglages se trouvent en tête de `package.bat`, dans la partie `REGLAGES` :
+
+| Variable | Rôle |
 |---|---|
-| `package.bat` | Lanceur, utilisable par double-clic : appelle `package.ps1`. |
-| `package.ps1` | Copie les fichiers, crée le zip et affiche les erreurs. |
-| `package.config.json` | Réglages. C'est le seul fichier à modifier pour changer le contenu ou l'emplacement du zip. |
+| `NOM_PLUGIN` | Dossier racine du zip, et début du nom du zip (sans point : Python ne pourrait pas l'importer). |
+| `SORTIE` | Dossier où est créé le zip, exclu automatiquement de la copie. |
+| `DOSSIERS_EXCLUS` | Dossiers (et leur contenu) exclus du zip, un par ligne. |
+| `FICHIERS_EXCLUS` | Fichiers exclus du zip, un par ligne. |
 
-### Réglages (`package.config.json`)
+Tout fichier non exclu part dans le zip. Pour exclure un nouveau fichier de
+développement, copier une ligne existante et changer le nom. Un nom seul
+(ex. `__pycache__`, `*.pyc`) est exclu à tous les niveaux du plugin ; un chemin
+`"%SOURCE%\..."` (ex. `"%SOURCE%\help\source"`) ne vise que cet élément.
 
-| Clé | Rôle |
-|---|---|
-| `nomDossierPlugin` | Dossier racine du zip, et début du nom du zip (sans point : Python ne pourrait pas l'importer). |
-| `dossierSortie` | Dossier où est créé le zip, exclu automatiquement de la copie. |
-| `exclusions.dossiers` | Dossiers (et leur contenu) exclus du zip. |
-| `exclusions.fichiers` | Fichiers exclus du zip. |
-
-Tout fichier non exclu part dans le zip, donc un nouveau fichier de
-développement doit être ajouté à `exclusions`. Dans les deux listes, un nom
-sans `/` (ex. `__pycache__`, `*.pyc`, `pylintrc`) est exclu à tous les niveaux
-du plugin, et un chemin avec `/` (ex. `help/source`) ne vise que cet élément.
-Il faut donc éviter de créer dans le plugin un fichier ou un dossier qui porte
-le même nom qu'une exclusion sans `/` : il serait retiré du zip sans
-avertissement.
-
-Après un changement de `dossierSortie`, supprimer l'ancien dossier de sortie,
-qui partirait sinon dans le zip, et mettre à jour `.gitignore`.
+Après un changement de `SORTIE`, supprimer l'ancien dossier de sortie et
+mettre à jour `.gitignore`.
 
 ### Fonctionnement
 
-1. `package.ps1` lit `package.config.json` et la version dans `metadata.txt`.
+1. `package.bat` lit la version dans `metadata.txt`.
 2. Il copie le dossier dans un dossier temporaire
    (`%TEMP%\pag_package_NNNN\PagLuxembourg`), sans les fichiers exclus.
 3. Il zippe cette copie, place le zip dans le dossier de sortie (`dist\` par
