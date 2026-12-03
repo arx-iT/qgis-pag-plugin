@@ -105,7 +105,7 @@ class Project(QObject):
         # Create project filename
         self.filename = os.path.join(self.folder, FILENAME)
         main.qgis_interface.newProject(True)
-        main.qgis_interface.mapCanvas().setDestinationCrs(QgsCoordinateReferenceSystem(2169, QgsCoordinateReferenceSystem.EpsgCrsId)) # SRS 2169
+        main.qgis_interface.mapCanvas().setDestinationCrs(QgsCoordinateReferenceSystem('EPSG:2169')) # SRS 2169
         QgsProject.instance().setFileName(self.filename) # Project filename
 
         # Flag PAG project
