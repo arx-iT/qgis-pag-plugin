@@ -343,6 +343,11 @@ class Importer(object):
 
         errors = clean_geometry.validateGeometry()
 
+        # Since QGIS 4.4, the QGIS validator reports polygon segments closer than 0.0001 map units
+        # as intersecting, even if they do not touch: keep the polygon if GEOS finds it valid
+        if len(errors) > 0 and clean_geometry.type() == QgsWkbTypes.PolygonGeometry and clean_geometry.isGeosValid():
+            errors = []
+
         for error in errors:
             self.features_errors.append((
                 layer_name,
