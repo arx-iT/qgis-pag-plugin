@@ -3,7 +3,7 @@ Plugin QGIS pour la gestion des PAG du Ministère de l'Intérieur du Grand-Duch�
 
 ## Installation
 
-Version 2.0.0, pour **QGIS 4.2 ou plus récent**.
+Version 2.0.0, pour **QGIS 4.4 ou plus récent**.
 
 1. Construire le zip d'installation (voir [Compilation](#compilation)).
 2. Dans QGIS : *Extensions > Installer/Gérer les extensions > Installer depuis un ZIP*, choisir le zip construit, puis *Installer l'extension*.
