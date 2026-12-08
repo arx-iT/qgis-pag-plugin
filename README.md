@@ -12,7 +12,7 @@ Version 2.0.0, pour **QGIS 4.4 ou plus récent**.
 ## Compilation
 
 Le script `package.bat` construit le zip d'installation à partir des fichiers du
-dossier tels qu'ils sont sur le disque, modifications non committées comprises.
+dossier tels qu'ils sont sur le disque.
 Le numéro de version est celui de `metadata.txt`. Depuis la racine du dossier,
 par double-clic ou en ligne de commande :
 
@@ -20,17 +20,13 @@ par double-clic ou en ligne de commande :
 .\package.bat
 ```
 
-Le zip est créé dans `dist\PagLuxembourg-<version>.zip` (le dossier `dist` est
-ignoré par Git) ; un zip existant de la même version est remplacé. Il contient
-un seul dossier `PagLuxembourg/`, sans les fichiers de développement.
+Le zip est créé dans `dist\PagLuxembourg-<version>.zip` (le dossier `dist` est ignoré par Git) ; un zip existant de la même version est remplacé. Il contient un seul dossier `PagLuxembourg/`, sans les fichiers de développement.
 
-Le zip proposé par GitHub (*Code > Download ZIP*) ne s'installe pas tel quel
-dans QGIS : l'extraire, puis lancer `package.bat` dans le dossier extrait.
+Le zip proposé par GitHub (*Code > Download ZIP*) ne s'installe pas tel quel dans QGIS : l'extraire, puis lancer `package.bat` dans le dossier extrait.
 
 ### Contraintes
 
-Le script ne fonctionne que sous Windows 10 ou 11 : il utilise `robocopy.exe`
-et `tar.exe`, fournis avec le système.
+Le script ne fonctionne que sous Windows 10 ou 11 : il utilise `robocopy.exe` et `tar.exe`, fournis avec le système.
 
 ### Nouvelle version
 
@@ -66,8 +62,7 @@ mettre à jour `.gitignore`.
 3. Il zippe cette copie, place le zip dans le dossier de sortie (`dist\` par
    défaut), puis supprime le dossier temporaire.
 
-Si le message `impossible d'ecrire ...` s'affiche, fermer le zip de `dist\`
-ouvert dans un autre programme, puis relancer : l'ancien zip reste intact.
+Si le message `impossible d'ecrire ...` s'affiche, fermer le zip de `dist\` ouvert dans un autre programme, puis relancer : l'ancien zip reste intact.
 
 ## Documentation
 
