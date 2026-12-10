@@ -13,7 +13,7 @@ qgisMaximumVersion=4.99
 description=Gestion de Plans d'Amenagement General du Grand-Duche de Luxembourg
 version=2.0.2
 author=arx iT
-email=mba@arxit.com
+email=info@arxit.com
 
 about=Gestion de Plans d'Amenagement General du Grand-Duche de Luxembourg
 
