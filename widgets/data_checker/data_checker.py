@@ -321,7 +321,8 @@ class DataChecker(object):
         if feature.geometry() is None or feature.geometry().isEmpty():
             errors.append((feature, None, QCoreApplication.translate('DataChecker', 'Geometry is empty')))
         else:
-            errors2 = feature.geometry().validateGeometry()
+            # GEOS (OGC validity): the default QGIS internal engine reports 0.1 mm segments as self-intersections since QGIS 4
+            errors2 = feature.geometry().validateGeometry(Qgis.GeometryValidationEngine.Geos)
 
             for error in errors2:
                 errors.append((feature, None, error.what()))
